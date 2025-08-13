@@ -1154,6 +1154,9 @@ def PostProcessSetup(fname, setup, setupFolder, docSettings, program):
                 fNum = match["N"] != None
 
                 if (match["T"] != None):
+                    if fFirst:
+                        line = fileOp.readline()
+                        break
                     if not fFirst and len(toolChange) != 0:
                         # have tool change G-codes to add
                         if fToolChangeNum:
